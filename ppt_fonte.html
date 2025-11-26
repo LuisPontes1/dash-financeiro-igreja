@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Financeiro - IP Fonte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. THE SETUP */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f1f5f9;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 0;
+  place-items: center;
+  font-family: 'Inter', sans-serif;
+}
+
+/* 2. SLIDE CONTAINER */
+.slide-container {
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px;
+  position: relative;
+  width: 1280px;
+}
+
+/* Logo Corner */
+.logo-corner {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 120px;
+    height: auto;
+    z-index: 10;
+}
+
+/* 3. TYPOGRAPHY */
+.slide-container h1,
+.slide-container h2,
+.slide-container h3 {
+  color: #1a3c5e; /* Primary Blue */
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  margin: 0;
+}
+
+.slide-container p,
+.slide-container li,
+.slide-container .subtitle {
+  color: #475569;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+.slide-container h1 {
+  font-size: 64px;
+  letter-spacing: -0.02em;
+}
+
+.slide-container .slide-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 30px; /* Reduced slightly */
+  text-align: left;
+  width: 100%;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 20px;
+}
+
+.slide-container .subtitle {
+  font-size: 24px;
+  color: #64748b;
+  margin-top: 16px;
+}
+
+/* 4. LAYOUTS */
+.content-area {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Tile Layout */
+.tiled-content {
+  align-items: stretch;
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  width: 100%;
+}
+
+.tile {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  flex: 1;
+  padding: 40px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile .icon {
+  color: #d97706; /* Secondary Amber */
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.tile h3 {
+    font-size: 20px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.tile .big-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: #1a3c5e;
+}
+
+.tile .trend {
+    font-size: 16px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+.trend.positive { color: #10b981; }
+.trend.negative { color: #ef4444; }
+
+/* Metrics Row (New for Slide 5) */
+.metrics-row {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    margin-top: 30px;
+    gap: 20px;
+}
+
+.metric-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.metric-card .label {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.metric-card .value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a3c5e;
+}
+
+.metric-card .sub-value {
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 600;
+}
+.sub-value.down { color: #ef4444; }
+.sub-value.up { color: #10b981; }
+
+
+/* Chart Containers */
+.doughnut-chart-container {
+  align-items: center;
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+  width: 100%;
+}
+
+.doughnut-chart {
+  border-radius: 50%;
+  height: 350px;
+  width: 350px;
+  position: relative;
+}
+
+.doughnut-chart::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 60%;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.legend li {
+  align-items: center;
+  color: #334155;
+  display: flex;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.legend .color-box {
+  border-radius: 4px;
+  height: 20px;
+  margin-right: 15px;
+  width: 20px;
+}
+
+/* Area/Line Chart */
+.area-chart-container {
+    width: 90%;
+    height: 320px; /* Slightly reduced to fit metrics */
+    margin: 0 auto;
+}
+.area-chart-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.grid line { stroke: #e2e8f0; stroke-width: 1; }
+.axis-labels text { fill: #64748b; font-size: 14px; font-family: 'Inter', sans-serif; }
+.chart-line { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.chart-area { stroke: none; opacity: 0.2; }
+.data-point { fill: #fff; stroke-width: 3; }
+
+/* Bar Chart */
+.bar-chart-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 80%;
+    margin: 0 auto;
+}
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.bar-label {
+    width: 200px;
+    text-align: right;
+    font-weight: 600;
+    color: #334155;
+}
+.bar-track {
+    flex-grow: 1;
+    background: #f1f5f9;
+    border-radius: 6px;
+    height: 40px;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Full BG Image Layout with Clean Background */
+.title-layout-clean {
+    text-align: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+.title-layout-clean h1 {
+    font-size: 72px;
+    color: #1a3c5e;
+    margin-bottom: 20px;
+}
+.title-layout-clean p {
+    font-size: 28px;
+    color: #64748b;
+}
+
+.two-column {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  width: 100%;
+}
+.two-column.tiled > div {
+    background: transparent;
+    padding: 0;
+    border: none;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title Slide -->
+<div class="slide-container title-layout-clean" id="slide1">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" style="width: 200px; margin-bottom: 40px;" alt="Logo IP Fonte">
+    <div class="content-overlay">
+        <h1>Relatório Tesouraria 2025</h1>
+        <p class="subtitle">Análise Financeira e Prestação de Contas</p>
+        <hr style="border: 0; border-top: 3px solid #d97706; margin: 40px auto; width: 120px;">
+        <p style="font-size: 20px; font-weight: 600; color: #1a3c5e;">Igreja Presbiteriana Fonte</p>
+    </div>
+</div>
+
+<!-- Slide 2: Executive Summary (KPIs) -->
+<div class="slide-container" id="slide2">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <h2 class="slide-title">Resumo Executivo</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <h3>Total Receitas</h3>
+                <div class="big-number" style="color: #1a3c5e;">R$ 212.452</div>
+                <div class="trend positive">Acumulado Anual</div>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                <h3>Total Despesas</h3>
+                <div class="big-number" style="color: #ef4444;">R$ 112.823</div>
+                <div class="trend negative">Pastoral + Operacional</div>
+            </div>
+            <div class="tile" style="background-color: #eff6ff; border-color: #bfdbfe;">
+                <div class="icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3>Saldo Atual</h3>
+                <div class="big-number" style="color: #2563eb;">R$ 99.629</div>
+                <div class="trend positive">Saúde Financeira</div>
+            </div>
+        </div>
+        <p style="margin-top: 30px; text-align: center; color: #64748b;">
+            Contemplando integralmente FAP, encargos pastorais e despesas operacionais conforme tabela analítica.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 3: Section Title - Receitas -->
+<div class="slide-container" id="slide3">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <div class="content-area" style="text-align: center;">
+        <div style="background-color: #dbeafe; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+            <i class="fa-solid fa-hand-holding-dollar" style="font-size: 40px; color: #1a3c5e;"></i>
+        </div>
+        <h2 style="font-size: 56px; margin-bottom: 20px;">Análise de Receitas</h2>
+        <p class="subtitle" style="max-width: 600px; margin: 0 auto;">Detalhamento das entradas financeiras, dízimos e ofertas.</p>
+    </div>
+</div>
+
+<!-- Slide 4: Revenue Composition -->
+<div class="slide-container" id="slide4">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <h2 class="slide-title">Composição das Receitas</h2>
+    <div class="content-area">
+        <div class="doughnut-chart-container">
+            <div class="doughnut-chart" style="background: conic-gradient(#1a3c5e 0% 47%, #60a5fa 47% 100%);"></div>
+            <ul class="legend">
+                <li>
+                    <div class="color-box" style="background-color: #1a3c5e;"></div>
+                    <div>
+                        <strong>Receita Fixa (47%)</strong><br>
+                        <span style="font-size: 16px; color: #64748b;">Dízimos e Parcerias</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="color-box" style="background-color: #60a5fa;"></div>
+                    <div>
+                        <strong>Receita Pontual (53%)</strong><br>
+                        <span style="font-size: 16px; color: #64748b;">Ofertas e Transferências</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-style: italic; max-width: 800px;">
+            A alta representatividade de receitas pontuais deve-se principalmente a transferências extraordinárias ocorridas no primeiro semestre.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 5: Tithe Trend WITH METRICS -->
+<div class="slide-container" id="slide5">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <h2 class="slide-title">Evolução dos Dízimos</h2>
+    <div class="content-area">
+        <!-- The Chart -->
+        <div class="area-chart-container">
+            <svg class="area-chart-svg" viewBox="0 0 800 320"> <!-- Reduced height slightly -->
+                <g class="grid">
+                    <line x1="0" y1="280" x2="800" y2="280"></line>
+                    <line x1="0" y1="210" x2="800" y2="210" stroke-dasharray="4"></line> <!-- 7k -->
+                    <line x1="0" y1="140" x2="800" y2="140" stroke-dasharray="4"></line> <!-- 8k -->
+                    <line x1="0" y1="70" x2="800" y2="70" stroke-dasharray="4"></line>  <!-- 9k -->
+                    <line x1="0" y1="0" x2="800" y2="0" stroke-dasharray="4"></line>    <!-- 10k -->
+                </g>
+                
+                <!-- Average Line (8.7k) approx Y=90 -->
+                <line x1="0" y1="90" x2="800" y2="90" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 4"></line>
+                <text x="750" y="85" fill="#94a3b8" font-size="12">Média</text>
+
+                <defs>
+                    <linearGradient id="titheGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1a3c5e" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#1a3c5e" stop-opacity="0.0"/>
+                    </linearGradient>
+                </defs>
+                
+                <path class="chart-area" d="M0,280 L0,70 L114,98 L228,28 L342,0 L456,84 L570,77 L684,168 L800,196 L800,280 Z" fill="url(#titheGradient)"></path>
+                <polyline class="chart-line" points="0,70 114,98 228,28 342,0 456,84 570,77 684,168 800,196" stroke="#1a3c5e"></polyline>
+                
+                <circle class="data-point" cx="0" cy="70" r="6" stroke="#1a3c5e"></circle>
+                <circle class="data-point" cx="114" cy="98" r="6" stroke="#1a3c5e"></circle>
+                <circle class="data-point" cx="228" cy="28" r="6" stroke="#1a3c5e"></circle>
+                <circle class="data-point" cx="342" cy="0" r="6" stroke="#1a3c5e"></circle>
+                <circle class="data-point" cx="456" cy="84" r="6" stroke="#1a3c5e"></circle>
+                <circle class="data-point" cx="570" cy="77" r="6" stroke="#1a3c5e"></circle>
+                <circle class="data-point" cx="684" cy="168" r="6" stroke="#1a3c5e"></circle>
+                <circle class="data-point" cx="800" cy="196" r="6" stroke="#d97706"></circle>
+
+                <g class="axis-labels">
+                    <text x="0" y="300">Abr</text>
+                    <text x="114" y="300">Mai</text>
+                    <text x="228" y="300">Jun</text>
+                    <text x="342" y="300">Jul</text>
+                    <text x="456" y="300">Ago</text>
+                    <text x="570" y="300">Set</text>
+                    <text x="684" y="300">Out</text>
+                    <text x="800" y="300" font-weight="bold">Nov</text>
+                </g>
+            </svg>
+        </div>
+
+        <!-- NEW: Metrics Cards -->
+        <div class="metrics-row">
+            <div class="metric-card">
+                <div class="label">Média Mensal</div>
+                <div class="value">R$ 8.727</div>
+                <div class="sub-value" style="color: #64748b;">Consolidado (8 meses)</div>
+            </div>
+            <div class="metric-card">
+                <div class="label">MoM (Mês Atual)</div>
+                <div class="value" style="color: #ef4444;">-5.2%</div>
+                <div class="sub-value down"><i class="fa-solid fa-caret-down"></i> vs Outubro</div>
+            </div>
+            <div class="metric-card">
+                <div class="label">Variação (Abr-Nov)</div>
+                <div class="value" style="color: #ef4444;">-19.8%</div>
+                <div class="sub-value down"><i class="fa-solid fa-caret-down"></i> vs Início Período</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Section Title - Despesas -->
+<div class="slide-container" id="slide6">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <div class="content-area" style="text-align: center;">
+        <div style="background-color: #fee2e2; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+            <i class="fa-solid fa-file-invoice-dollar" style="font-size: 40px; color: #dc2626;"></i>
+        </div>
+        <h2 style="font-size: 56px; margin-bottom: 20px;">Análise de Despesas</h2>
+        <p class="subtitle" style="max-width: 600px; margin: 0 auto;">Detalhamento dos custos operacionais, pastorais e extraordinários.</p>
+    </div>
+</div>
+
+<!-- Slide 7: Expense Breakdown (Macro) -->
+<div class="slide-container" id="slide7">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <h2 class="slide-title">Despesas: Pastoral vs. Operacional</h2>
+    <div class="content-area">
+        <div class="doughnut-chart-container">
+            <div class="doughnut-chart" style="background: conic-gradient(#dc2626 0% 72%, #fca5a5 72% 100%);"></div>
+            <ul class="legend">
+                <li>
+                    <div class="color-box" style="background-color: #dc2626;"></div>
+                    <div>
+                        <strong>Despesas Pastorais (72%)</strong><br>
+                        <span style="font-size: 16px; color: #64748b;">R$ 81.724 (Côngruas, FAP, Encargos)</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="color-box" style="background-color: #fca5a5;"></div>
+                    <div>
+                        <strong>Operacional (28%)</strong><br>
+                        <span style="font-size: 16px; color: #64748b;">R$ 31.098 (Aluguel, Manutenção, Taxas)</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-style: italic; max-width: 800px;">
+            O investimento em pessoal ministerial representa a maior parte do orçamento, conforme diretrizes da igreja.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 8: Detailed Costs -->
+<div class="slide-container" id="slide8">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <h2 class="slide-title">Detalhamento de Custos</h2>
+    <div class="content-area">
+        <div class="bar-chart-wrapper">
+            <div class="bar-row">
+                <div class="bar-label">Pastoral Recorrente</div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: 80%; background-color: #1a3c5e;">R$ 74.9k</div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Restante Recorrente</div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: 25%; background-color: #78350f;">R$ 23.0k</div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Restante Pontual</div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: 9%; background-color: #fdba74; color: #334155;">R$ 8.1k</div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Pastoral Pontual</div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: 7%; background-color: #93c5fd; color: #334155;">R$ 6.8k</div>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; color: #64748b; font-size: 0.9em;">
+            *Pastoral Recorrente inclui Côngruas, Benefícios, FAP, INSS e DARF.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 9: Pastoral Ratio -->
+<div class="slide-container" id="slide9">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <h2 class="slide-title">Investimento Pastoral</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div class="doughnut-chart" style="background: conic-gradient(#1a3c5e 0% 72%, #d97706 72% 100%); width: 280px; height: 280px;"></div>
+                <div style="margin-top: 20px; font-weight: 700; color: #1a3c5e; font-size: 24px;">72% do Total</div>
+            </div>
+            <div style="text-align: left; display: flex; flex-direction: column; justify-content: center;">
+                <h3 style="color: #1a3c5e; margin-bottom: 20px;">Prioridade no Ministério</h3>
+                <p>O investimento majoritário em recursos pastorais reflete o foco da igreja no cuidado, ensino e liderança espiritual.</p>
+                
+                <ul class="legend" style="margin-top: 30px;">
+                    <li>
+                        <div class="color-box" style="background-color: #1a3c5e;"></div>
+                        <div>
+                            <strong>Pastoral (72%)</strong><br>
+                            <span style="font-size: 16px; color: #64748b;">Côngruas, Benefícios, Encargos</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="color-box" style="background-color: #d97706;"></div>
+                        <div>
+                            <strong>Outras Despesas (28%)</strong><br>
+                            <span style="font-size: 16px; color: #64748b;">Operacional e Manutenção</span>
+                        </div>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Section Title - Resultado -->
+<div class="slide-container" id="slide10">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <div class="content-area" style="text-align: center;">
+        <div style="background-color: #d1fae5; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+            <i class="fa-solid fa-chart-line" style="font-size: 40px; color: #059669;"></i>
+        </div>
+        <h2 style="font-size: 56px; margin-bottom: 20px;">Resultado Financeiro</h2>
+        <p class="subtitle" style="max-width: 600px; margin: 0 auto;">Comparativo entre receitas e despesas ao longo do ano.</p>
+    </div>
+</div>
+
+<!-- Slide 11: Financial Trends Chart -->
+<div class="slide-container" id="slide11">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" class="logo-corner" alt="Logo IP Fonte">
+    <h2 class="slide-title">Receitas vs. Despesas</h2>
+    <div class="content-area">
+        <div class="area-chart-container">
+            <svg class="area-chart-svg" viewBox="0 0 800 400">
+                <g class="grid">
+                    <line x1="0" y1="350" x2="800" y2="350"></line>
+                    <line x1="0" y1="175" x2="800" y2="175" stroke-dasharray="4"></line>
+                    <line x1="0" y1="0" x2="800" y2="0" stroke-dasharray="4"></line>
+                </g>
+
+                <rect x="600" y="10" width="10" height="10" fill="#10b981"></rect>
+                <text x="620" y="20" font-size="12" fill="#333">Receita</text>
+                <rect x="600" y="30" width="10" height="10" fill="#dc2626"></rect>
+                <text x="620" y="40" font-size="12" fill="#333">Despesa (Ajustada)</text>
+
+                <polyline points="0,55 114,40 228,270 342,275 456,265 570,275 684,285 800,275" fill="none" stroke="#10b981" stroke-width="4"></polyline>
+                <polyline points="0,250 114,270 228,265 342,230 456,280 570,270 684,320 800,200" fill="none" stroke="#dc2626" stroke-width="4"></polyline>
+
+                 <g class="axis-labels">
+                    <text x="0" y="370">Abr</text>
+                    <text x="114" y="370">Mai</text>
+                    <text x="228" y="370">Jun</text>
+                    <text x="342" y="370">Jul</text>
+                    <text x="456" y="370">Ago</text>
+                    <text x="570" y="370">Set</text>
+                    <text x="684" y="370">Out</text>
+                    <text x="800" y="370">Nov</text>
+                </g>
+            </svg>
+        </div>
+        <p style="text-align: center; margin-top: 10px; font-size: 16px;">
+            O gráfico reflete a atualização das despesas médias mensais, incluindo encargos e FAP.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 12: Q&A -->
+<div class="slide-container" id="slide12" style="background-color: #f8fafc;">
+    <img src="https://raw.githubusercontent.com/LuisPontes1/site-igreja/main/assets/images/logo-fonte-02.png" style="width: 150px; margin-bottom: 20px;" alt="Logo IP Fonte">
+    <div class="content-area">
+        <h2 style="font-size: 64px; color: #1a3c5e; margin-bottom: 20px;">Dúvidas?</h2>
+        <p style="font-size: 24px; color: #475569;">Agradecemos a atenção.</p>
+        <div style="margin-top: 40px; font-size: 18px; color: #1a3c5e; text-align: center;">
+            <strong>Tesouraria IP Fonte</strong><br>
+            2025
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
